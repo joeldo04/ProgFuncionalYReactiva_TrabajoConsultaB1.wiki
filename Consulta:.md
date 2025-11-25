@@ -45,7 +45,7 @@ def integracion(f: Double => Double, a: Double, b: Double): Double =
 Para validar los resultados, se implementa una función de error absoluto redondeado internamente.
 
 ```scala
-// Cálculo de Error Absoluto con truncamiento a 2 decimales
+// Función para calcular error 
 def calcularError(esperado: Double, obtenido: Double): Double =
   math.round(math.abs(esperado - obtenido) * 100.0) / 100.0
 ```
