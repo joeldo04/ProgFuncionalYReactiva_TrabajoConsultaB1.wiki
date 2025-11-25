@@ -1,7 +1,6 @@
-# Informe Técnico: Implementación del Método de Simpson 1/3 en Scala
+# Integración Numérica (Método de Simpson 1/3)
+### Trabajo de consulta: Higher Order Functions
 
-## 1. Información General
-* **Tema:** Integración Numérica y Funciones de Orden Superior
 * **Lenguaje:** Scala
 
 ---
