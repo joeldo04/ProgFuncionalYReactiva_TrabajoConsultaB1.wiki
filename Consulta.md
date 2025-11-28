@@ -41,15 +41,15 @@ def integracion(f: Double => Double, a: Double, b: Double): Double =
 
 ### 4.2 Función de Cálculo de Error
 
-Para validar los resultados, se implementa una función de error absoluto redondeado internamente.
-
 ```scala
 // Función para calcular error 
 def calcularError(esperado: Double, obtenido: Double): Double =
-  math.round(math.abs(esperado - obtenido) * 100.0) / 100.0
+  math.abs(esperado - obtenido)
 ```
 
-**Justificación:** Se utiliza `math.abs` tal como especifica el requerimiento. Se aplica un factor de escala (`* 100.0`) para normalizar la precisión a dos cifras significativas dentro de la misma función.
+**Explicación:** La función retorna la diferencia absoluta entre el valor esperado y el valor aproximado obtenido mediante la regla de Simpson.  
+Se utiliza math.abs para garantizar que el error siempre sea positivo, lo cual facilita la comparación de resultados y su interpretación en los reportes.
+Además, no se aplica redondeo dentro de la función para preservar toda la precisión numérica del cálculo.
 
 ---
 
@@ -140,13 +140,13 @@ val error7: Double = calcularError(esperado7, obtenido7)
 
 | Integral  | Tipo de Función | Valor Esperado | Valor Obtenido | Error Absoluto |
 |:---|:---|:---|:---|:---|
-| **Integral 1** | Polinomio (Grado 2) | 7.33 | 7.33 | **0.0** |
+| **Integral 1** | Polinomio (Grado 2) | 7.33 | 7.33 | **0.0033333333333329662** |
 | **Integral 2** | Cuadrática | 8.0 | 8.0 | **0.0** |
-| **Integral 3** | Polinomio (Grado 4) | 3.333 | 4.67 | **1.33** |
-| **Integral 4** | Racional | 1.09861 | 1.1 | **0.0** |
-| **Integral 5** | Exponencial | 1.71828 | 1.72 | **0.0** |
-| **Integral 6** | Irracional | 0.828427 | 0.83 | **0.0** |
-| **Integral 7** | Trigonométrica | 0.785398 | 0.79 | **0.0** |
+| **Integral 3** | Polinomio (Grado 4) | 3.333 | 4.67 | **1.3336666666666668** |
+| **Integral 4** | Racional | 1.09861 | 1.1 | **0.0013899999999997803** |
+| **Integral 5** | Exponencial | 1.71828 | 1.72 | **5.811518765928003E-4** |
+| **Integral 6** | Irracional | 0.828427 | 0.83 | **4.2185081624213083E-4** |
+| **Integral 7** | Trigonométrica | 0.785398 | 0.79 | **0.0020646666666667146** |
 
 ---
 
